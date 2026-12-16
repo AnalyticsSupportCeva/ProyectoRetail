@@ -505,10 +505,23 @@ button:hover {
 }
 
 /* Modo "Ajustar a pantalla": el JS calcula --fit-scale */
-body.fit-mode .scene { overflow: hidden; }
+body.fit-mode .scene {
+  overflow: hidden;
+}
 
 body.fit-mode .layout {
-  transform: scale(var(--fit-scale));
+  zoom: var(--fit-scale);
+}
+
+/* Respaldo para navegadores sin zoom: escala + compensación de alto */
+@supports not (zoom: 1) {
+  body.fit-mode .layout {
+    zoom: normal;
+    transform: scale(var(--fit-scale));
+  }
+  body.fit-mode .scene {
+    height: calc(var(--board-h, 1900px) * var(--fit-scale));
+  }
 }
 
 .column {
