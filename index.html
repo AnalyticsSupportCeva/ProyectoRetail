@@ -4,197 +4,157 @@
   <meta charset="UTF-8">
   <base target="_top">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tablero de control de despachos Outbound Retail.">
-  <meta name="theme-color" content="#020617">
   <title>Layout Outbound Retail</title>
-
-  <!-- Fuente Inter: enlaces corregidos (antes tenían sintaxis Markdown y no cargaban) -->
-  <link rel="preconnect" href="[https://fonts.googleapis.com"](https://fonts.googleapis.com")>
-  <link rel="preconnect" href="[https://fonts.gstatic.com"](https://fonts.gstatic.com") crossorigin>
-  <link rel="stylesheet"
-        href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"](https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap")>
-
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 
 <body>
-  <!-- ===================== HEADER ===================== -->
-  <header class="page-header">
+  <div class="page-header">
     <div class="title-block">
       <h1>Layout Outbound Retail</h1>
       <p>Reporte de despachos Outbound Retail.</p>
     </div>
 
     <aside class="responsible-team" aria-label="Equipo responsable">
-      <div class="responsible-label">Equipo responsable</div>
+  <div class="responsible-label">Equipo responsable</div>
 
-      <div class="responsible-list">
-        <div class="responsible-member">
-          <span class="responsible-avatar" aria-hidden="true">JF</span>
-          <div>
-            <strong>Jaime Flores</strong>
-            <small>Líder Outbound Retail</small>
-          </div>
-        </div>
+<div class="responsible-list">
+  <div class="responsible-member">
+    <span class="responsible-avatar">JF</span>
+    <div>
+      <strong>Jaime Flores</strong>
+      <small>Lider Outbound Retail</small>
+    </div>
+  </div>
 
-        <div class="responsible-member">
-          <span class="responsible-avatar" aria-hidden="true">WV</span>
-          <div>
-            <strong>William Valdivia</strong>
-            <small>Responsable 1</small>
-          </div>
-        </div>
+  <div class="responsible-member">
+    <span class="responsible-avatar">WV</span>
+    <div>
+      <strong>William Valdivia</strong>
+      <small>Responsable 1</small>
+    </div>
+  </div>
 
-        <div class="responsible-member">
-          <span class="responsible-avatar" aria-hidden="true">JR</span>
-          <div>
-            <strong>Jose Romero</strong>
-            <small>Responsable 2</small>
-          </div>
-        </div>
+  <div class="responsible-member">
+    <span class="responsible-avatar">JR</span>
+    <div>
+      <strong>Jose Romero</strong>
+      <small>Responsable 2</small>
+    </div>
+  </div>
 
-        <div class="responsible-member">
-          <span class="responsible-avatar" aria-hidden="true">JL</span>
-          <div>
-            <strong>Johan Luyo</strong>
-            <small>Responsable 3</small>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </header>
+  <div class="responsible-member">
+    <span class="responsible-avatar">JL</span>
+    <div>
+      <strong>Johan Luyo</strong>
+      <small>Responsable 3</small>
+    </div>
+  </div>
+</div>
 
-  <!-- Contenedor opcional de líderes con foto (lo llena renderLeaders()).
-       Se mantiene oculto mientras config.leaders esté vacío. -->
-  <section id="leaders" class="leaders-grid" aria-label="Responsables con fotografía" hidden></section>
+  </div>
+</aside>
+  </div>
 
-  <noscript>
-    <p class="status-line">Esta aplicación necesita JavaScript habilitado para mostrar el layout.</p>
-  </noscript>
+    <div id="leaders" class="leaders-grid"></div>
+  </div>
 
-  <!-- ===================== DASHBOARD ===================== -->
-  <main class="dashboard-shell">
-    <h2 class="sr-only">Panel de asignación</h2>
-
+  <div class="dashboard-shell">
     <div class="controls-grid">
       <div class="field">
-        <label for="clientSelect">Cliente</label>
+        <label>CLIENTE</label>
         <select id="clientSelect"></select>
       </div>
 
       <div class="field">
-        <label for="statusSelect">Estado</label>
+        <label>ESTADO</label>
         <select id="statusSelect"></select>
       </div>
 
       <div class="field">
-        <label for="columnSelect">Columna</label>
+        <label>COLUMNA</label>
         <select id="columnSelect"></select>
       </div>
 
       <div class="field">
-        <span class="field-label">Modo</span>
-        <label class="checkbox-field" for="fullColumnMode">
+        <label>MODO</label>
+        <div class="checkbox-field">
           <input type="checkbox" id="fullColumnMode">
           <span>Aplicar a toda la columna</span>
-        </label>
+        </div>
       </div>
 
       <div class="field">
-        <span class="field-label">Acción</span>
-        <button type="button" class="btn-primary" id="btnAssign">Asignar</button>
+        <label>ACCIÓN</label>
+        <button class="btn-primary" onclick="assignClient()">Asignar</button>
       </div>
     </div>
 
     <div class="actions">
-      <button type="button" class="btn-secondary" id="btnSave">Guardar</button>
-      <button type="button" class="btn-secondary danger-btn" id="btnReset">Limpiar todo</button>
-      <button type="button" class="btn-secondary" id="btnFit" aria-pressed="false">Ajustar a pantalla</button>
+      <button class="btn-secondary" onclick="saveLayout()">Guardar</button>
+      <button class="btn-secondary" onclick="resetLayout()">Limpiar todo</button>
     </div>
 
-    <!-- aria-live: los mensajes se anuncian a lectores de pantalla -->
-    <p class="status-line" id="status" role="status" aria-live="polite"></p>
+    <div class="status-line" id="status"></div>
 
-    <!-- #lastSaved: requerido por loadApp() y saveLayout() -->
-    <p class="status-line muted" id="lastSaved"></p>
+    <div class="metrics" id="metrics"></div>
 
-    <section class="metrics" id="metrics" aria-label="Indicadores del layout"></section>
+<div class="legend">
+  <div class="legend-item">
+    <span class="legend-dot armado"></span>
+    <span>ARMADO</span>
+  </div>
 
-    <div class="legend" aria-label="Leyenda de estados">
-      <div class="legend-item">
-        <span class="legend-dot armado" aria-hidden="true"></span>
-        <span>ARMADO</span>
-      </div>
+  <div class="legend-item">
+    <span class="legend-dot etiquetado"></span>
+    <span>ETIQUETADO</span>
+  </div>
 
-      <div class="legend-item">
-        <span class="legend-dot etiquetado" aria-hidden="true"></span>
-        <span>ETIQUETADO</span>
-      </div>
+  <div class="legend-item">
+    <span class="legend-dot auditoria"></span>
+    <span>AUDITORIA</span>
+  </div>
 
-      <div class="legend-item">
-        <span class="legend-dot auditoria" aria-hidden="true"></span>
-        <span>AUDITORIA</span>
-      </div>
+  <div class="legend-item">
+    <span class="legend-dot realizado"></span>
+    <span>REALIZADO</span>
+  </div>
 
-      <div class="legend-item">
-        <span class="legend-dot realizado" aria-hidden="true"></span>
-        <span>REALIZADO</span>
-      </div>
+  <div class="legend-item">
+    <span class="legend-dot disponible"></span>
+    <span>DISPONIBLE</span>
+  </div>
+</div>
 
-      <div class="legend-item">
-        <span class="legend-dot disponible" aria-hidden="true"></span>
-        <span>DISPONIBLE</span>
-      </div>
-    </div>
-
-    <div class="scene" id="scene">
+    <div class="scene">
       <div id="layout" class="layout"></div>
     </div>
-  </main>
+  </div>
 
-  <!-- ===================== MODAL ===================== -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
-         aria-describedby="modalPosition">
+  <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+    <div class="modal">
       <div class="modal-header">
-        <h2 id="modalTitle">Editar posición</h2>
+        <h3>Editar posición</h3>
         <p id="modalPosition"></p>
       </div>
 
       <div class="modal-body">
         <div class="field">
-          <label for="modalClientSelect">Cliente</label>
+          <label>CLIENTE</label>
           <select id="modalClientSelect"></select>
         </div>
 
         <div class="field">
-          <label for="modalStatusSelect">Estado</label>
+          <label>ESTADO</label>
           <select id="modalStatusSelect"></select>
         </div>
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="modalCancel">Cancelar</button>
-        <button type="button" class="btn-secondary danger-btn" id="modalDelete">Eliminar</button>
-        <button type="button" class="btn-primary" id="modalSave">Guardar cambios</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== MODAL DE CONFIRMACIÓN ===================== -->
-  <!-- Reemplaza a confirm(), que bloqueaba la pantalla del TV -->
-  <div class="modal-backdrop" id="confirmBackdrop">
-    <div class="modal modal-sm" role="alertdialog" aria-modal="true"
-         aria-labelledby="confirmTitle" aria-describedby="confirmText">
-      <div class="modal-header">
-        <h2 id="confirmTitle">Confirmar acción</h2>
-        <p id="confirmText"></p>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="confirmNo">Cancelar</button>
-        <button type="button" class="btn-primary" id="confirmYes">Confirmar</button>
+        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+        <button class="btn-secondary danger-btn" onclick="removeCellFromModal()">Eliminar</button>
+        <button class="btn-primary" onclick="saveCellFromModal()">Guardar cambios</button>
       </div>
     </div>
   </div>
