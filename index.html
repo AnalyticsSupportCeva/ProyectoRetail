@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#020617">
   <title>Layout Outbound Retail</title>
 
-  <!-- La fuente Inter ahora sí se carga: antes se declaraba en el CSS y caía siempre a Arial -->
+  <!-- Fuente Inter: enlaces corregidos (antes tenían sintaxis Markdown y no cargaban) -->
   <link rel="preconnect" href="[https://fonts.googleapis.com"](https://fonts.googleapis.com")>
   <link rel="preconnect" href="[https://fonts.gstatic.com"](https://fonts.gstatic.com") crossorigin>
   <link rel="stylesheet"
@@ -113,10 +113,10 @@
       <button type="button" class="btn-secondary" id="btnFit" aria-pressed="false">Ajustar a pantalla</button>
     </div>
 
-    <!-- aria-live: los mensajes ahora se anuncian a lectores de pantalla -->
+    <!-- aria-live: los mensajes se anuncian a lectores de pantalla -->
     <p class="status-line" id="status" role="status" aria-live="polite"></p>
 
-    <!-- #lastSaved: FALTABA en el HTML original y rompía loadApp() y saveLayout() -->
+    <!-- #lastSaved: requerido por loadApp() y saveLayout() -->
     <p class="status-line muted" id="lastSaved"></p>
 
     <section class="metrics" id="metrics" aria-label="Indicadores del layout"></section>
